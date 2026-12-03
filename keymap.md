@@ -93,21 +93,21 @@ are lost are remapped in the Tab Layer.
 
 ### Semicolon Layer
 
-Arrow keys and some navigation, shifted number row, parenthesis, brackets, and
-some other symbols.
+Arrow keys and some navigation, shifted number row, parentheses, and some other
+symbols.
 
 ```
 ,------,------,------,------,------,------,------,------,------,------,------,------,------,------------,
-| `    |      |      |      |      |      |      |      |      | (    | )    |      |      |            |
+| `    |      |      |      |      |      |      |      |      |      |      |      |      |            |
 |      |      |      |      |      |      |      |      |      |      |      |      |      |            |
 |------'---,--'---,--'---,--'---,--'---,--'---,--'---,--'---,--'---,--'---,--'---,--'---,--'---,--------|
-|          | !    | @    | #    | $    | %    | [    | Home | ]    | End  |      |      |      |        |
+|          | !    | @    | #    | $    | %    |      | Home | PgUp | End  |      |      |      |        |
 |          |      |      |      |      |      |      |      |      |      |      |      |      |        |
 |----------'-,----'-,----'-,----'-,----'-,----'-,----'-,----'-,----'-,----'-,----'-,----'-,----'--------|
 | ~          | ^    | &    | *    | (    | )    |Left  |Down  |Up    |Right | #### |      |             |
 |            |      |      |      |      |      |Arrow |Arrow |Arrow |Arrow | #### |      |             |
 |------------'--,---'--,---'--,---'--,---'--,---'--,---'--,---'--,---'--,---'--,---'--,---'-------------|
-|               |      | +    | -    | _    | =    |      |Enter |      |      |      |                 |  
+|               |      | +    | -    | _    | =    | PgDn |Enter |      |      |      |                 |  
 |               |      |      |      |      |      |      |      |      |      |      |                 |
 |--------,------'-,----'---,--'------'------'------'------'------'--,---'----,-'------'-----------------|
 |        |        |        |                                        |        |        |        |        |
@@ -119,26 +119,26 @@ some other symbols.
 
 ### Quote/Escape Layer
 
-Function keys, braces, dashes, some navigation and some media keys. Also a
-closer number row and some math symbols. This layer can be triggered using
-either `'` or `Esc`. In Finder.app, `'-j` and `'-k` actually send `Cmd-Up` and
-`Cmd-Dn`, to navigate up and down the directory tree.
+Function keys, dashes, and some media keys. Quote+p toggles play/pause;
+quote+j/k lower/raise volume, quote+h mutes, and quote+n/i goes to the
+next/previous track. Also a closer number row and some math symbols. This layer
+can be triggered using either `'` or `Esc`.
 
 ```
 ,------,------,------,------,------,------,------,------,------,------,------,------,------,------------,
 | #### | F1   | F2   | F3   | F4   | F5   | F6   | F7   | F8   | F9   | F10  | F11  | F12  |            |
 | #### |      |      |      |      |      |      |      |      |      |      |      |      |            |
 |------'---,--'---,--'---,--'---,--'---,--'---,--'---,--'---,--'---,--'---,--'---,--'---,--'---,--------|
-|          |      |      |      | 'r   | 't   |      | Del  |      | {    | }    |      |      |        |
-|          |      |      |      |      |      |      |      |      |      |      |      |      |        |
+|          |      |      |      | 'r   | 't   |      | Del  |Prev  |      | Play |      |      |        |
+|          |      |      |      |      |      |      |      |Track |      |      |      |      |        |
 |----------'-,----'-,----'-,----'-,----'-,----'-,----'-,----'-,----'-,----'-,----'-,----'-,----'--------|
-| `          |      | 's   | 'd   |      |      | Bksp | PgDn | PgUp | 'l   |      | #### |             |
+| `          |      | 's   | 'd   |      |      | Mute | Vol- | Vol+ | 'l   |      | #### |             |
 |            |      |      |      |      |      |      |      |      |      |      | #### |             |
 |------------'--,---'--,---'--,---'--,---'--,---'--,---'--,---'--,---'--,---'--,---'--,---'-------------|
-|               |      | – en | — em | 'v   |Prev  |Next  | 'm   |      |      |      |                 |  
-|               |      |      |      |      |Track |Track |      |      |      |      |                 |
+|               |      | – en | — em | 'v   |      |Next  | 'm   |      |      |      |                 |  
+|               |      |      |      |      |      |Track |      |      |      |      |                 |
 |--------,------'-,----'---,--'------'------'------'------'------'--,---'----,-'------'-----------------|
-|        |        |        |              Play / Pause              |        |        |        |        |
+|        |        |        |                                        |        |        |        |        |
 |        |        |        |                                        |        |        |        |        |
 '--------'--------'--------'----------------------------------------'--------'--------'--------'--------'
 ```
