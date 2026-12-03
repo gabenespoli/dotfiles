@@ -3235,7 +3235,7 @@
                         ]
                     },
                     {
-                        "description": "Esc Layer [esc+numbers -> function keys]+dn/up/left/right]",
+                        "description": "Esc Layer [esc+1..0,-,= -> F1..F12]",
                         "manipulators": [
                             {
                                 "conditions": [

@@ -8,11 +8,12 @@
 2. [Control Layer](#control)
 3. [Command Layer](#command)
 4. [Semicolon Layer](#semicolon) (Arrows/Navigation, Symbols)
-5. [Quote/Escape Layer](#quote) (Function Keys, Symbols, Navigation, Media)
-6. [Tab Layer](#tab) (Number Pad, Window Management)
-7. [Comma Layer](#comma) (Function Keys)
-8. [Function Layer](#function) (Mac Function Keys)
-9. [Option Layer](#option)
+5. [Quote Layer](#quote) (Quotes, Dashes, Media)
+6. [Escape Layer](#escape) (Function Keys)
+7. [Tab Layer](#tab) (Number Pad, Window Management)
+8. [Comma Layer](#comma) (Function Keys)
+9. [Function Layer](#function) (Mac Function Keys)
+10. [Option Layer](#option)
 
 <a name="main">
 
@@ -117,25 +118,24 @@ symbols.
 
 <a name="quote">
 
-### Quote/Escape Layer
+### Quote Layer
 
-Function keys, dashes, and some media keys. Quote+p toggles play/pause;
-quote+j/k lower/raise volume, quote+h mutes, and quote+n/i goes to the
-next/previous track. Also a closer number row and some math symbols. This layer
-can be triggered using either `'` or `Esc`.
+Quotes, dashes, and media keys. Quote+p toggles play/pause; quote+j/k lower/raise
+volume, quote+h mutes, and quote+n/i goes to the next/previous track. Triggered
+by holding `'`.
 
 ```
 ,------,------,------,------,------,------,------,------,------,------,------,------,------,------------,
-| #### | F1   | F2   | F3   | F4   | F5   | F6   | F7   | F8   | F9   | F10  | F11  | F12  |            |
-| #### |      |      |      |      |      |      |      |      |      |      |      |      |            |
+|      |      |      |      |      |      |      |      |      |      |      |      |      |            |
+|      |      |      |      |      |      |      |      |      |      |      |      |      |            |
 |------'---,--'---,--'---,--'---,--'---,--'---,--'---,--'---,--'---,--'---,--'---,--'---,--'---,--------|
-|          |      |      |      | 'r   | 't   |      | Del  |Prev  |      | Play |      |      |        |
+|          |      |      |      | 'r   | 't   |      |      |Prev  |      | Play |      |      |        |
 |          |      |      |      |      |      |      |      |Track |      |      |      |      |        |
 |----------'-,----'-,----'-,----'-,----'-,----'-,----'-,----'-,----'-,----'-,----'-,----'-,----'--------|
 | `          |      | 's   | 'd   |      |      | Mute | Vol- | Vol+ | 'l   |      | #### |             |
 |            |      |      |      |      |      |      |      |      |      |      | #### |             |
 |------------'--,---'--,---'--,---'--,---'--,---'--,---'--,---'--,---'--,---'--,---'--,---'-------------|
-|               |      | – en | — em | 'v   |      |Next  | 'm   |      |      |      |                 |  
+|               |      | — em | – en | 'v   |      |Next  | 'm   |      |      |      |                 |  
 |               |      |      |      |      |      |Track |      |      |      |      |                 |
 |--------,------'-,----'---,--'------'------'------'------'------'--,---'----,-'------'-----------------|
 |        |        |        |                                        |        |        |        |        |
@@ -165,6 +165,32 @@ Number pad, window management with [Rectangle](https://www.rectangleapp.com/) an
 |               |L 3/4 |R 1/4 |L 1/4 |R 3/4 |      |      |      |      |      |      |                 |
 |--------,------'-,----'---,--'------'------'------'------'------'--,---'----,-'------'-----------------|
 |        |        |        |                     0                  |        |        |        |        |
+|        |        |        |                                        |        |        |        |        |
+'--------'--------'--------'----------------------------------------'--------'--------'--------'--------'
+```
+
+<a name="escape">
+
+### Escape Layer
+
+Function keys on the number row: `1`–`0`, `-`, and `=` send `F1`–`F12`.
+Triggered by holding `Esc`.
+
+```
+,------,------,------,------,------,------,------,------,------,------,------,------,------,------------,
+| #### | F1   | F2   | F3   | F4   | F5   | F6   | F7   | F8   | F9   | F10  | F11  | F12  |            |
+| #### |      |      |      |      |      |      |      |      |      |      |      |      |            |
+|------'---,--'---,--'---,--'---,--'---,--'---,--'---,--'---,--'---,--'---,--'---,--'---,--'---,--------|
+|          |      |      |      |      |      |      |      |      |      |      |      |      |        |
+|          |      |      |      |      |      |      |      |      |      |      |      |      |        |
+|----------'-,----'-,----'-,----'-,----'-,----'-,----'-,----'-,----'-,----'-,----'-,----'-,----'--------|
+|            |      |      |      |      |      |      |      |      |      |      |      |             |
+|            |      |      |      |      |      |      |      |      |      |      |      |             |
+|------------'--,---'--,---'--,---'--,---'--,---'--,---'--,---'--,---'--,---'--,---'--,---'-------------|
+|               |      |      |      |      |      |      |      |      |      |      |                 |  
+|               |      |      |      |      |      |      |      |      |      |      |                 |
+|--------,------'-,----'---,--'------'------'------'------'------'--,---'----,-'------'-----------------|
+|        |        |        |                                        |        |        |        |        |
 |        |        |        |                                        |        |        |        |        |
 '--------'--------'--------'----------------------------------------'--------'--------'--------'--------'
 ```
