@@ -213,6 +213,10 @@ ln -sfv "$HOME"/dotfiles/config/opencode/opencode.json "$HOME"/.config/opencode
 ln -sfv "$HOME"/dotfiles/config/opencode/cli.json "$HOME"/.config/opencode
 ln -sfv "$HOME"/dotfiles/config/opencode/themes "$HOME"/.config/opencode
 
+# --- Claude Code ---
+mkdir -pv "$HOME"/.claude
+ln -sfv "$HOME"/dotfiles/config/claude/settings.json "$HOME"/.claude/settings.json
+
 # --- Done ---
 echo ""
 echo "Done! Log out and back in (or reboot) for zsh to take effect as your default shell."

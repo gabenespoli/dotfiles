@@ -105,6 +105,10 @@ ln -sfv "$HOME"/dotfiles/config/opencode/cli.json "$HOME"/.config/opencode
 ln -sfv "$HOME"/dotfiles/config/opencode/tui.json "$HOME"/.config/opencode
 ln -sfv "$HOME"/dotfiles/config/opencode/themes "$HOME"/.config/opencode
 
+# --- Claude Code ---
+mkdir -pv "$HOME"/.claude
+ln -sfv "$HOME"/dotfiles/config/claude/settings.json "$HOME"/.claude/settings.json
+
 echo ""
 echo "Done! Restart your shell (or open a new terminal) to pick up zsh changes."
 

@@ -1,0 +1,21 @@
+{
+  "promptSuggestionEnabled": false,
+  "enabledPlugins": {
+    "pyright-lsp@claude-plugins-official": true
+  },
+  "tui": "fullscreen",
+  "permissions": {
+    "defaultMode": "default",
+    "disableBypassPermissionsMode": "disable",
+    "disableAutoMode": "disable",
+    "blockReadsOutsideWorkingDirectories": true,
+    "deny": [
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.config/**)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true
+  }
+}
