@@ -71,4 +71,4 @@ for entry in .venv/ .databricks/; do
   grep -qxF "$entry" .gitignore 2>/dev/null || echo "$entry" >> .gitignore
 done
 
-echo "done. open with: code ."
+echo "done dbx-init"
