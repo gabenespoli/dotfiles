@@ -57,23 +57,15 @@ mkdir -pv "$HOME"/.config/ghostty
 ln -sfv "$HOME"/dotfiles/ghostty "$HOME"/.config/ghostty/config
 ln -sfv "$HOME"/dotfiles/config/ghostty-themes "$HOME"/.config/ghostty/themes
 
-# --- Python ---
-brew install uv ruff pyright
-uv tool install pynvim
-uv tool install jupytext
-mkdir -pv "$HOME"/.ipython/profile_default
-ln -sfv "$HOME"/dotfiles/python/ipython_config.py "$HOME"/.ipython/profile_default/ipython_config.py
-ln -sfv "$HOME"/dotfiles/config/ruff "$HOME"/.config
-
-# --- MacVim ---
-brew install --cask macvim
-mkdir -pv "$HOME"/.vim
-ln -sfv "$HOME"/dotfiles/vimrc "$HOME"/.vimrc
-ln -sfv "$HOME"/dotfiles/vim/colors "$HOME"/.vim/
-ln -sfv "$HOME"/dotfiles/vim/ftdetect "$HOME"/.vim/
-ln -sfv "$HOME"/dotfiles/vim/ftplugin "$HOME"/.vim/
-ln -sfv "$HOME"/dotfiles/vim/syntax "$HOME"/.vim/
-vim +PlugInstall +qall
+# --- Zsh and Tmux ---
+brew install tmux
+ln -sfv "$HOME"/dotfiles/p10k.zsh "$HOME"/.p10k.zsh
+ln -sfv "$HOME"/dotfiles/tmux.conf "$HOME"/.tmux.conf
+git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
+tic -x "$HOME"/dotfiles/misc/tmux-256color.terminfo
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
+git clone --depth=1 https://github.com/romkatv/powerlevel10k.git "$HOME"/.oh-my-zsh/custom/themes/powerlevel10k
+ln -sfv "$HOME"/dotfiles/zshrc "$HOME"/.zshrc
 
 # --- Neovim ---
 brew install neovim
@@ -87,15 +79,23 @@ ln -sfv "$HOME"/dotfiles/vim/syntax "$HOME"/.config/nvim/
 nvim --headless "+Lazy! sync" +qa
 nvim --headless "+TSInstall! python sql bash json yaml toml go vim lua git_config" +qa
 
-# --- Zsh and Tmux ---
-brew install tmux
-ln -sfv "$HOME"/dotfiles/p10k.zsh "$HOME"/.p10k.zsh
-ln -sfv "$HOME"/dotfiles/tmux.conf "$HOME"/.tmux.conf
-git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
-tic -x "$HOME"/dotfiles/misc/tmux-256color.terminfo
-sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
-git clone --depth=1 https://github.com/romkatv/powerlevel10k.git "$HOME"/.oh-my-zsh/custom/themes/powerlevel10k
-ln -sfv "$HOME"/dotfiles/zshrc "$HOME"/.zshrc
+# --- MacVim ---
+brew install --cask macvim
+mkdir -pv "$HOME"/.vim
+ln -sfv "$HOME"/dotfiles/vimrc "$HOME"/.vimrc
+ln -sfv "$HOME"/dotfiles/vim/colors "$HOME"/.vim/
+ln -sfv "$HOME"/dotfiles/vim/ftdetect "$HOME"/.vim/
+ln -sfv "$HOME"/dotfiles/vim/ftplugin "$HOME"/.vim/
+ln -sfv "$HOME"/dotfiles/vim/syntax "$HOME"/.vim/
+vim +PlugInstall +qall
+
+# --- Python ---
+brew install uv ruff pyright
+uv tool install pynvim
+uv tool install jupytext
+mkdir -pv "$HOME"/.ipython/profile_default
+ln -sfv "$HOME"/dotfiles/python/ipython_config.py "$HOME"/.ipython/profile_default/ipython_config.py
+ln -sfv "$HOME"/dotfiles/config/ruff "$HOME"/.config
 
 # --- OpenCode ---
 brew install anomalyco/tap/opencode

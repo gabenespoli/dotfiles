@@ -49,13 +49,25 @@ ln -sfv "$HOME"/dotfiles/gitconfig "$HOME"/.gitconfig
 # ruby "$HOME/dotfiles/misc/generate_eza_theme.rb" "$HOME/.cache/nvim-devicons.json" "$HOME/dotfiles/config/eza/theme.yml"
 # ruby "$HOME/dotfiles/misc/generate_lf_icons.rb" "$HOME/.cache/nvim-devicons.json" "$HOME/dotfiles/config/lf/icons"
 
-# --- Python ---  {{{1
-brew install uv ruff pyright
-uv tool install pynvim
-uv tool install jupytext
-mkdir -pv "$HOME"/.ipython/profile_default
-ln -sfv "$HOME"/dotfiles/python/ipython_config.py "$HOME"/.ipython/profile_default/ipython_config.py
-ln -sfv "$HOME"/dotfiles/config/ruff "$HOME"/.config
+# --- Ghostty terminal ---  {{{1
+sudo add-apt-repository -y ppa:mkasberg/ghostty-ubuntu
+sudo apt update
+sudo apt install -y ghostty
+mkdir -pv "$HOME"/.config/ghostty
+tee "$HOME"/.config/ghostty/config <<EOF
+config-file = $HOME/dotfiles/ghostty
+config-file = $HOME/dotfiles/ghostty_linux
+EOF
+
+# --- Zsh and Tmux ---  {{{1
+sudo apt install -y zsh tmux
+ln -sfv "$HOME"/dotfiles/p10k.zsh "$HOME"/.p10k.zsh
+ln -sfv "$HOME"/dotfiles/tmux.conf "$HOME"/.tmux.conf
+[ -d ~/.tmux/plugins/tpm ] || git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
+[ -d "$HOME/.oh-my-zsh" ] || sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
+[ -d "$HOME/.oh-my-zsh/custom/themes/powerlevel10k" ] || git clone --depth=1 https://github.com/romkatv/powerlevel10k.git "$HOME"/.oh-my-zsh/custom/themes/powerlevel10k
+ln -sfv "$HOME"/dotfiles/zshrc "$HOME"/.zshrc
+chsh -s /usr/bin/zsh
 
 # --- Neovim ---  {{{1
 brew install neovim tree-sitter-cli
@@ -69,25 +81,13 @@ ln -sfv "$HOME"/dotfiles/vim/syntax "$HOME"/.config/nvim/
 nvim --headless "+Lazy! sync" +qa
 nvim --headless "+TSInstall! python sql bash json yaml toml go vim lua git_config" +qa
 
-# --- Zsh and Tmux ---  {{{1
-sudo apt install -y zsh tmux
-ln -sfv "$HOME"/dotfiles/p10k.zsh "$HOME"/.p10k.zsh
-ln -sfv "$HOME"/dotfiles/tmux.conf "$HOME"/.tmux.conf
-[ -d ~/.tmux/plugins/tpm ] || git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
-[ -d "$HOME/.oh-my-zsh" ] || sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
-[ -d "$HOME/.oh-my-zsh/custom/themes/powerlevel10k" ] || git clone --depth=1 https://github.com/romkatv/powerlevel10k.git "$HOME"/.oh-my-zsh/custom/themes/powerlevel10k
-ln -sfv "$HOME"/dotfiles/zshrc "$HOME"/.zshrc
-chsh -s /usr/bin/zsh
-
-# --- Ghostty terminal ---  {{{1
-sudo add-apt-repository -y ppa:mkasberg/ghostty-ubuntu
-sudo apt update
-sudo apt install -y ghostty
-mkdir -pv "$HOME"/.config/ghostty
-tee "$HOME"/.config/ghostty/config <<EOF
-config-file = $HOME/dotfiles/ghostty
-config-file = $HOME/dotfiles/ghostty_linux
-EOF
+# --- Python ---  {{{1
+brew install uv ruff pyright
+uv tool install pynvim
+uv tool install jupytext
+mkdir -pv "$HOME"/.ipython/profile_default
+ln -sfv "$HOME"/dotfiles/python/ipython_config.py "$HOME"/.ipython/profile_default/ipython_config.py
+ln -sfv "$HOME"/dotfiles/config/ruff "$HOME"/.config
 
 # --- SSH ---  {{{1
 sudo apt install -y openssh-server
