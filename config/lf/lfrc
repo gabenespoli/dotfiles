@@ -92,3 +92,30 @@ map ri ${{
 	lf -remote "send $id push :rename<space>$filename<c-a><a-f><c-f>"
 }}
 
+# git
+# ---
+set info custom
+
+cmd on-load &{{
+    cd "$(dirname "$1")" || exit 1
+    git rev-parse --show-toplevel >/dev/null 2>&1 || exit 0
+
+    cmds=""
+
+    for file in "$@"; do
+        case "$file" in
+            */.git|*/.git/*) continue ;;
+        esac
+
+        status=$(git status --porcelain -- "$file" | cut -c1-2 | head -n1)
+        escaped_file=$(printf '%s' "$file" | sed 's/\\/\\\\/g; s/"/\\"/g')
+
+        if [ -n "$status" ]; then
+            cmds="${cmds}addcustominfo \"$escaped_file\" \"$status\"; "
+        else
+            cmds="${cmds}addcustominfo \"$escaped_file\" ''; "
+        fi
+    done
+
+    lf -remote "send $id :$cmds"
+}}
