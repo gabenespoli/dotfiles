@@ -101,12 +101,8 @@ end, { expr = true, desc = 'Close the diagnostic or Gitsigns preview' })
 
 -- Treesitter
 vim.api.nvim_create_autocmd('FileType', {
-  pattern = { 'python', 'vim', 'sql', 'bash', 'yaml', 'html', 'json' },
+  pattern = { 'python', 'vim', 'sql', 'bash', 'zsh', 'yaml', 'html', 'json' },
   callback = function() vim.treesitter.start() end,
-})
-vim.api.nvim_create_autocmd('FileType', {
-  pattern = 'zsh',
-  callback = function() vim.treesitter.start(0, 'bash') end,
 })
 vim.api.nvim_create_autocmd('FileType', {
   pattern = 'gitconfig',
