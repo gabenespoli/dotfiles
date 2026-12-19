@@ -40,13 +40,7 @@ endif
 if has('mac') | set fileformats=unix,dos | endif
 set updatetime=300
 set hidden laststatus=2
-if has('gui')
-  set nonumber
-  set mouse=a
-else
-  set number
-  set mouse=
-endif
+if !has('gui') | set number | endif
 set nomodeline
 set cursorline
 set splitright splitbelow
