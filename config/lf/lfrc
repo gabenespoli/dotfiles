@@ -28,6 +28,7 @@ map \$ shell-wait
 map D %trash $fx
 
 set icons true
+set mouse true
 
 # Preview files with bat (external previewer also follows symlinks)
 set previewer ~/.config/lf/preview
