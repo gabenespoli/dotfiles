@@ -163,6 +163,27 @@ alias tl="tmux list-sessions"
 alias exe="chmod u+x"
 alias fold="fold -s"
 
+# Set server-appropriate permissions on a directory (default: .):
+#   directories -> 755 (rwxr-xr-x)
+#   files       -> 644 (rw-r--r--)
+#   owner       -> egserver:egserver
+# No world-writable bits, no setgid, no server-specific groups.
+fixperms() {
+  if [[ $# -eq 0 ]]; then
+    print -u2 "fixperms: missing directory argument"
+    print -u2 "usage: fixperms <dir>"
+    return 1
+  fi
+  local target="$1"
+  if [[ ! -d "$target" ]]; then
+    print -u2 "fixperms: '$target' is not a directory"
+    return 1
+  fi
+  find "$target" -type d -exec chmod 755 {} +
+  find "$target" -type f -exec chmod 644 {} +
+  chown -R egserver:egserver "$target" 2>/dev/null || true
+}
+
 alias vl="pyenv virtualenvs"
 alias va="pyenv activate"
 alias vc="pyenv virtualenv"
