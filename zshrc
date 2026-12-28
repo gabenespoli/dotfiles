@@ -65,7 +65,7 @@ DISABLE_AUTO_TITLE="true"
 # see 'man strftime' for details.
 # HIST_STAMPS="mm/dd/yyyy"
 
-plugins=()
+plugins=(fzf-tab)
 
 source $ZSH/oh-my-zsh.sh
 
@@ -247,105 +247,27 @@ alias nv="nvim -c 'FzfLua git_files'"
 
 export FZF_DEFAULT_OPTS='--color 16,bg+:0,fg+:-1:regular,pointer:4'
 
-# Use fzf's native completion directly with <Tab>.
-# An empty trigger means fzf completion is invoked without requiring **.
-export FZF_COMPLETION_TRIGGER=''
-export FZF_COMPLETION_OPTS='--preview-window=right:50%:wrap'
-
-# Show devicons in file/dir completion as colored-icon<TAB>path. The opts are
-# scoped to path/dir completion only (other completion pickers have no icon
-# field, and --accept-nth=2 would insert nothing there). Display and matching
-# use both fields; only the path (field 2) is inserted on accept. --ansi
-# renders the icon colors while leaving names plain for fzf's match
-# highlighting (fzf-lua style).
-export FZF_COMPLETION_PATH_OPTS="--ansi --delimiter='\t' --with-nth='{1} {2}' --accept-nth=2"
-export FZF_COMPLETION_DIR_OPTS="$FZF_COMPLETION_PATH_OPTS"
-
-# Preview files and directories in fzf completion.
-_fzf_comprun() {
-  local walker_root='.'
-  local walker_types='file,dir'
-  local argument
-  local read_walker_types=false
-
-  for argument in "$@"; do
-    if $read_walker_types; then
-      walker_types=$argument
-      read_walker_types=false
-      continue
-    fi
-
-    case "$argument" in
-      --walker) read_walker_types=true ;;
-      --walker-root=*) walker_root=${argument#--walker-root=} ;;
-      --walker=*) walker_types=${argument#--walker=} ;;
-    esac
-  done
-
-  local fd_types='--type f --type d'
-  if [[ "$walker_types" == dir,* ]]; then
-    fd_types='--type d'
-  fi
-
-  local quoted_root=${(q)walker_root}
-  local root_args=''
-  [[ "$walker_root" != . ]] && root_args=" $quoted_root"
-
-  # Decoration appended to every fd source: icon colors from eza are kept,
-  # names are reset to plain so fzf match highlighting shows through. Double
-  # quotes only (no single quotes), because the sources are embedded in a
-  # single-quoted printf argument inside the ctrl-r toggle action below.
-  local icon_pipe='| xargs -r -d "\n" eza -1 --icons=always --color=always -d | sed -E "s/^((\x1b\[[0-9;]*m)*\S+) /\1\x1b[0m\t/; :a; s/(\t[^\x1b]*)\x1b\[[0-9;]*m/\1/; ta; s/\x1b\[[0-9;]*m$//"'
-
-  local recursive_source="fd --hidden --follow --exclude .git $fd_types .$root_args$icon_pipe"
-  local current_source="fd --hidden --follow --exclude .git --max-depth 1 $fd_types .$root_args$icon_pipe"
-  local recursive_action="reload($recursive_source)"
-  local current_action="reload($current_source)"
-  local toggle_action
-
-  toggle_action="case \"\$FZF_PROMPT\" in 'c>'*) printf '%s\\n' 'change-prompt(r> )+$recursive_action' ;; *) printf '%s\\n' 'change-prompt(c> )+$current_action' ;; esac"
-
-  shift
-
-  fzf \
-    --preview 'if [ -d {2} ]; then eza -1 --color=always --group-directories-first --icons=always --git -- {2}; else bat --style=numbers --color=always --line-range :500 -- {2}; fi' \
-    --prompt='c> ' \
-    --bind="ctrl-r:transform:$toggle_action" \
-    "$@"
-}
-
-# Generate completion candidates with fd instead of fzf's built-in walker,
-# so the initial list and the reloaded lists come from the same source.
-# Omitting the search path when the root is '.' keeps fd from prefixing
-# entries with './'. Output is decorated as colored-icon<TAB>path (same
-# pipeline as the reload sources above).
-_fzf_decorate_icons() {
-  xargs -r -d '\n' eza -1 --icons=always --color=always -d \
-    | sed -E "s/^((\x1b\[[0-9;]*m)*\S+) /\1\x1b[0m\t/; :a; s/(\t[^\x1b]*)\x1b\[[0-9;]*m/\1/; ta; s/\x1b\[[0-9;]*m$//"
-}
-
-_fzf_compgen_path() {
-  local root_args=()
-  [[ "$1" != . ]] && root_args=("$1")
-  fd --hidden --follow --exclude .git --max-depth 1 --type f --type d . "${root_args[@]}" | _fzf_decorate_icons
-}
-
-_fzf_compgen_dir() {
-  local root_args=()
-  [[ "$1" != . ]] && root_args=("$1")
-  fd --hidden --follow --exclude .git --max-depth 1 --type d . "${root_args[@]}" | _fzf_decorate_icons
-}
-
+# fzf keybindings: ^T file finder, ^R history, etc. (Tab is handled by
+# fzf-tab, loaded as an oh-my-zsh plugin).
 source $(brew --prefix)/opt/fzf/shell/key-bindings.zsh
-source $(brew --prefix)/opt/fzf/shell/completion.zsh
 export FZF_DEFAULT_COMMAND='
   git rev-parse --is-inside-work-tree >/dev/null 2>&1 &&
   git ls-files --cached --others --exclude-standard ||
   fd --type f --hidden
 '
 
-zstyle ':completion:*:git-checkout:*' sort false
+# Completion via fzf-tab (vertical fzf list, fuzzy filter, preview)
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
+setopt complete_in_word
+setopt always_to_end
+# Let fzf-tab own the completion UI instead of zsh's menu
 zstyle ':completion:*' menu no
+zstyle ':completion:*:descriptions' format '[%d]'
+zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
+zstyle ':completion:*:git-checkout:*' sort false
+zstyle ':fzf-tab:*' switch-group '<' '>'
+# Preview directories with eza and files with bat when completing paths
+zstyle ':fzf-tab:complete:*:*' fzf-preview 'if [ -d "$realpath" ]; then eza -1 --color=always --group-directories-first --icons=always -- "$realpath"; elif [ -f "$realpath" ]; then bat --style=numbers --color=always --line-range :500 -- "$realpath"; fi'
 
 # Change working dir in shell to last dir in lf on exit
 lfcd () {

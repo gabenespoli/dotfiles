@@ -66,6 +66,7 @@ ln -sfv "$HOME"/dotfiles/tmux.conf "$HOME"/.tmux.conf
 [ -d ~/.tmux/plugins/tpm ] || git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 [ -d "$HOME/.oh-my-zsh" ] || sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
 [ -d "$HOME/.oh-my-zsh/custom/themes/powerlevel10k" ] || git clone --depth=1 https://github.com/romkatv/powerlevel10k.git "$HOME"/.oh-my-zsh/custom/themes/powerlevel10k
+[ -d "$HOME/.oh-my-zsh/custom/plugins/fzf-tab" ] || git clone --depth=1 https://github.com/Aloxaf/fzf-tab "$HOME"/.oh-my-zsh/custom/plugins/fzf-tab
 ln -sfv "$HOME"/dotfiles/zshrc "$HOME"/.zshrc
 chsh -s /usr/bin/zsh
 
