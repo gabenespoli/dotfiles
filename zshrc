@@ -245,7 +245,7 @@ alias Gs="$EDITOR -c ':Gedit :'"
 alias GS=Gs
 alias nv="nvim -c 'FzfLua git_files'"
 
-export FZF_DEFAULT_OPTS='--color 16,bg+:0,fg+:-1:regular,pointer:4'
+export FZF_DEFAULT_OPTS='--color 16,bg+:0,fg+:-1:regular,pointer:4 --preview="$HOME/dotfiles/misc/preview {}"'
 
 # fzf keybindings: ^T file finder, ^R history, etc. (Tab is handled by
 # fzf-tab, loaded as an oh-my-zsh plugin).
@@ -267,7 +267,7 @@ zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
 zstyle ':completion:*:git-checkout:*' sort false
 zstyle ':fzf-tab:*' switch-group '<' '>'
 # Preview directories with eza and files with bat when completing paths
-zstyle ':fzf-tab:complete:*:*' fzf-preview 'if [ -d "$realpath" ]; then eza -1 --color=always --group-directories-first --icons=always -- "$realpath"; elif [ -f "$realpath" ]; then bat --style=numbers --color=always --line-range :500 -- "$realpath"; fi'
+zstyle ':fzf-tab:complete:*:*' fzf-preview '$HOME/dotfiles/misc/preview "$realpath"'
 
 # Change working dir in shell to last dir in lf on exit
 lfcd () {

@@ -45,8 +45,8 @@ cmd toggle-dirfirst ${{
 
 map zd toggle-dirfirst
 
-# Preview files with bat (external previewer also follows symlinks)
-set previewer ~/.config/lf/preview
+# Preview dirs with eza and files with bat (shared with fzf-tab and fzf ^T)
+set previewer ~/dotfiles/misc/preview
 
 # Define a custom 'open' command
 # ------------------------------

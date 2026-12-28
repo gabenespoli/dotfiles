@@ -1,0 +1,11 @@
+#!/bin/sh
+# Shared previewer for lf, fzf-tab and fzf (^T).
+# Directories are listed with eza, files are previewed with bat.
+# Extra arguments (lf passes: path width height x y mode) are ignored.
+path=$1
+if [ -d "$path" ]; then
+    eza -1 --color=always --group-directories-first --icons=always -- "$path" 2>/dev/null
+elif [ -f "$path" ]; then
+    bat --style=numbers --color=always --line-range=:500 -- "$path" 2>/dev/null
+fi
+exit 0
