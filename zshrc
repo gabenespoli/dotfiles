@@ -266,6 +266,9 @@ zstyle ':completion:*:descriptions' format '[%d]'
 zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
 zstyle ':completion:*:git-checkout:*' sort false
 zstyle ':fzf-tab:*' switch-group '<' '>'
+# In the picker, Tab accepts/inserts the selection (like Enter) instead of
+# moving down. Press Tab again to reopen completion in the inserted dir.
+zstyle ':fzf-tab:*' fzf-bindings-default 'tab:accept,btab:up,change:top,ctrl-space:toggle,bspace:backward-delete-char/eof,ctrl-h:backward-delete-char/eof'
 # Preview directories with eza and files with bat when completing paths
 zstyle ':fzf-tab:complete:*:*' fzf-preview '$HOME/dotfiles/misc/preview "$realpath"'
 
